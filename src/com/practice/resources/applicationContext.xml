@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="Location" value="/com/practice/resources/student.properties"/>
+	</bean>
+
+    <bean class="com.practice.model.Student" id="stdObj">
+    	
+    	<property name="id" value="${student.id}"/>
+    	<property name="name" value="${student.name}"/>
+    	<property name="age" value="${student.age}"/>
+    	<property name="subjects">
+    		<list>
+    			<value>#{'${student.subjects.values}'.split(',')}</value>
+    		</list>
+    	</property>
+    	<property name="marks">
+    		<map>
+    			<entry key="Physics" value="${student.marks.phy}"/>
+    			<entry key="Chemistry" value="${student.marks.che}"/>
+    			<entry key="Maths" value="${student.marks.mat}"/>
+    			<entry key="Hindi" value="${student.marks.hin}"/>
+    			<entry key="English" value="${student.marks.eng}"/>
+    		</map>
+    	</property>
+    </bean>
+
+</beans>
